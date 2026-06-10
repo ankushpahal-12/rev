@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+</head>
+<style>
+  :root{
+  --font-sans:'Segoe UI',sans-serif;
+
+  --color-background-primary:#ffffff;
+  --color-background-secondary:#f8fafc;
+  --color-background-info:#e0f2fe;
+  --color-background-success:#dcfce7;
+  --color-background-danger:#fee2e2;
+
+  --color-text-primary:#111827;
+  --color-text-secondary:#4b5563;
+  --color-text-tertiary:#9ca3af;
+  --color-text-info:#0369a1;
+  --color-text-success:#15803d;
+  --color-text-danger:#b91c1c;
+
+  --color-border-primary:#2563eb;
+  --color-border-secondary:#cbd5e1;
+  --color-border-tertiary:#e5e7eb;
+  --color-border-info:#0ea5e9;
+
+  --border-radius-md:8px;
+  --border-radius-lg:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.hub{padding:1rem 0}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:1.5rem}
+.topic-btn{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 12px;cursor:pointer;text-align:left;transition:border-color .15s}
+.topic-btn:hover{border-color:var(--color-border-primary)}
+.topic-btn.active{border:2px solid var(--color-border-info);background:var(--color-background-info)}
+.topic-btn .icon{font-size:20px;margin-bottom:6px;display:block}
+.topic-btn .label{font-size:13px;font-weight:500;color:var(--color-text-primary);line-height:1.3}
+.topic-btn .count{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.topic-btn{
+ backdrop-filter:blur(12px);
+ background:rgba(255,255,255,.08);
+ border:1px solid rgba(255,255,255,.15);
+ box-shadow:0 8px 30px rgba(0,0,0,.25);
+}
+.content-area{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem}
+.mode-tabs{display:flex;gap:8px;margin-bottom:1.25rem;border-bottom:0.5px solid var(--color-border-tertiary);padding-bottom:1rem}
+.mode-tab{background:transparent;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:6px 14px;font-size:13px;cursor:pointer;color:var(--color-text-secondary)}
+.mode-tab.active{background:var(--color-background-secondary);color:var(--color-text-primary);font-weight:500;border-color:var(--color-border-secondary)}
+.section-title{font-size:18px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.section-sub{font-size:13px;color:var(--color-text-secondary);margin-bottom:1.25rem}
+.qa-item{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);margin-bottom:10px;overflow:hidden}
+.qa-q{padding:12px 14px;font-size:14px;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:var(--color-text-primary)}
+.qa-q:hover{background:var(--color-background-secondary)}
+.qa-a{padding:12px 14px;font-size:13.5px;color:var(--color-text-secondary);border-top:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);line-height:1.6;display:none}
+.qa-a.open{display:block}
+.qa-tag{font-size:10px;background:var(--color-background-info);color:var(--color-text-info);padding:2px 8px;border-radius:var(--border-radius-md);font-weight:500;margin-right:8px}
+.flash-card{min-height:200px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;margin-bottom:1rem}
+.flash-front{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.flash-back{font-size:14px;color:var(--color-text-secondary);line-height:1.6;display:none}
+.flash-hint{font-size:12px;color:var(--color-text-tertiary);margin-top:12px}
+.flash-nav{display:flex;gap:10px;align-items:center;justify-content:center}
+.flash-nav button{background:transparent;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:8px 18px;cursor:pointer;font-size:13px;color:var(--color-text-primary)}
+.flash-nav button:hover{background:var(--color-background-secondary)}
+.flash-counter{font-size:13px;color:var(--color-text-secondary)}
+.summary-block{margin-bottom:1.25rem}
+.summary-block h3{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px;padding-bottom:6px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.summary-block ul{list-style:none;padding:0}
+.summary-block li{font-size:13.5px;color:var(--color-text-secondary);padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);line-height:1.5}
+.summary-block li:last-child{border:none}
+.badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:var(--border-radius-md);font-weight:500;margin-right:5px}
+.badge-imp{background:var(--color-background-danger);color:var(--color-text-danger)}
+.badge-tip{background:var(--color-background-success);color:var(--color-text-success)}
+.ask-btn{width:100%;margin-top:1rem;padding:10px;background:transparent;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);cursor:pointer;font-size:13px;color:var(--color-text-secondary)}
+.ask-btn:hover{background:var(--color-background-secondary)}
+@media(max-width:768px){
+ .topic-grid{
+   grid-template-columns:1fr;
+ }
+}
+</style>
+<body>
+<h2 class="sr-only">Revision hub covering 6 exam topics with notes, Q&A, and flashcards</h2>
+<div class="hub">
+<div class="topic-grid" id="topicGrid"></div>
+<div class="content-area" id="contentArea">
+  <div style="text-align:center;padding:2rem 0;color:var(--color-text-secondary);font-size:14px">
+    <i class="ti ti-books" style="font-size:32px;display:block;margin-bottom:8px" aria-hidden="true"></i>
+    Select a topic above to begin revising
+  </div>
+</div>
+</div>
+
+<script>
+const topics=[
+{id:'startup',label:'Startup Schemes',icon:'ti-rocket',count:'SEZ · STP · STPI · Startup India · Stand Up India',
+ summary:[
+  {title:'SEZ — Special Economic Zone',items:[
+    '🏭 Designated zones with special economic laws to boost exports & FDI',
+    'Benefits: 100% FDI allowed, tax holiday (5yr full + 5yr partial + 5yr conditional), duty-free imports',
+    'Governed by SEZ Act, 2005 | Administered by Development Commissioner',
+    'Units must fulfill Net Foreign Exchange (NFE) positive requirement',
+    '<span class="badge badge-imp">IMP</span> SEZ ≠ Free Trade Zone — SEZ is broader, includes manufacturing + services'
+  ]},
+  {title:'STP — Software Technology Parks (of India) scheme)',items:[
+    'For 100% export-oriented software units',
+    'Benefits: 100% FDI, duty-free import of hardware, tax exemptions (Section 10A of IT Act)',
+    'Single window clearance; fast-track approvals',
+    'STPI = the body that runs STP scheme (Software Technology Parks of India — autonomous body under MeitY)'
+  ]},
+  {title:'STPI — Software Technology Parks of India',items:[
+    'Statutory body set up in 1991 under MeitY (Ministry of Electronics & IT)',
+    'Promotes software exports; provides incubation, infrastructure, broadband',
+    'Has centers all across India; STP units register under STPI',
+    '<span class="badge badge-tip">TIP</span> STPI is the organization; STP is the scheme it administers'
+  ]},
+  {title:'Startup India (2016)',items:[
+    'Launched Jan 16, 2016 | Nodal dept: DPIIT (Dept for Promotion of Industry & Internal Trade)',
+    'Recognition: startup must be <10 yrs old, turnover <₹100 cr, working on innovation/scalable model',
+    'Benefits: 3-yr income tax exemption (Sec 80-IAC), self-certification under 9 labour & env laws',
+    'Fund of Funds for Startups (FFS): ₹10,000 cr corpus via SIDBI',
+    'Fast-track patent examination at 80% rebate on fees',
+    'No angel tax (Sec 56(2)(viib) exemption for DPIIT-recognized startups)',
+    'Startup India Hub: single point of contact for ecosystem'
+  ]},
+  {title:'Stand Up India (2016)',items:[
+    'Provides bank loans ₹10 lakh – ₹1 crore to SC/ST and women entrepreneurs',
+    'For setting up greenfield enterprises only (first-time ventures)',
+    'Minimum 1 SC/ST and 1 woman borrower per bank branch',
+    'Loan tenor: up to 7 years | 18-month moratorium',
+    '<span class="badge badge-imp">IMP</span> Stand Up India ≠ Startup India — Stand Up focuses on social inclusion, not innovation'
+  ]}
+ ],
+ qa:[
+  {q:'What is the difference between SEZ and STP?',a:'SEZ is a broader zone for manufacturing + services with special tax laws for any export sector. STP is specifically for 100% export-oriented software companies. SEZ is governed by SEZ Act 2005; STP scheme is administered by STPI under MeitY.',tag:'Comparison'},
+  {q:'What are the tax benefits under Startup India?',a:'3-year income tax exemption under Section 80-IAC, exemption from angel tax (Sec 56(2)(viib)), 80% rebate on patent fees, and LTCG exemption if invested in eligible startups.',tag:'Tax'},
+  {q:'Who is eligible for Stand Up India loan?',a:'SC/ST and women entrepreneurs for greenfield enterprises. Loan: ₹10 lakh to ₹1 crore. Each bank branch must cover at least 1 SC/ST and 1 woman borrower.',tag:'Eligibility'},
+  {q:'What does STPI stand for and what does it do?',a:'Software Technology Parks of India — an autonomous body under MeitY (set up 1991). It administers the STP scheme, provides incubation, broadband connectivity, and helps register software export units.',tag:'Definition'},
+  {q:'What is NFE requirement in SEZ?',a:'Net Foreign Exchange earnings must be positive. This means: foreign exchange earned through exports must exceed the foreign exchange spent on imports + other charges. It ensures SEZ units genuinely contribute to export earnings.',tag:'Concept'},
+  {q:'What is the Fund of Funds for Startups (FFS)?',a:'A ₹10,000 crore corpus set up by DIPP (now DPIIT) managed through SIDBI. It does not invest directly in startups — it invests in SEBI-registered Alternative Investment Funds (AIFs) which then invest in startups.',tag:'Scheme'},
+  {q:'What is self-certification benefit in Startup India?',a:'DPIIT-recognized startups can self-certify compliance under 9 labour laws (PF, gratuity, CLRA, Maternity Benefit Act, etc.) and 3 environmental laws for 3-5 years, reducing inspector raj and compliance burden.',tag:'Benefit'},
+  {q:'What is the difference between Startup India and Stand Up India?',a:'Startup India: promotes innovation-driven startups; targets tech/scalable ventures; any Indian. Stand Up India: promotes entrepreneurship among SC/ST and women; for greenfield enterprises; bank loan scheme ₹10L–₹1Cr.',tag:'Comparison'},
+  {q:'What is angel tax and how does Startup India address it?',a:'Angel tax is tax levied on amount received by a startup above fair market value from investors (Sec 56(2)(viib) of IT Act). DPIIT-recognized startups are exempt from this, encouraging angel investment.',tag:'Tax'},
+  {q:'What is the validity of STPI registration and its key facility?',a:'STPI registration enables 100% export-oriented software units to import hardware/software duty-free, get high-speed internet links, single-window clearance, and bonded warehouse facilities.',tag:'Feature'},
+  {q:'What incentives do SEZ developers get?',a:'Income tax exemption on profits for 10 years in first 15 years (Sec 80-IAB), exemption from customs/excise/service tax, duty-free goods for development, CST/VAT exemption on domestic procurement.',tag:'Benefits'},
+  {q:'What is the Startup India portal used for?',a:'It is the single-platform for recognition, application for benefits, mentorship, networking, Startup India Hub, learning resources, and connecting with incubators and government schemes.',tag:'Platform'},
+  {q:'Can a startup get recognition after 10 years?',a:'No. A startup must be less than 10 years from incorporation (for biotechnology: less than 10 years). Turnover must not exceed ₹100 crore in any financial year since incorporation.',tag:'Eligibility'}
+ ],
+ flash:[
+  {q:'Which Act governs SEZ?',a:'SEZ Act, 2005 — administered by Development Commissioner of the zone'},
+  {q:'STPI was established in which year and under which ministry?',a:'1991 | Under MeitY (Ministry of Electronics & Information Technology)'},
+  {q:'Stand Up India loan range?',a:'₹10 lakh to ₹1 crore — for greenfield enterprises of SC/ST or women'},
+  {q:'What is Section 80-IAC?',a:'3-year income tax holiday for DPIIT-recognized startups (eligible for 3 consecutive years out of first 10 years)'},
+  {q:'Startup India launch date?',a:'January 16, 2016 — nodal department: DPIIT'},
+  {q:'What does FFS stand for in Startup India?',a:'Fund of Funds for Startups — ₹10,000 cr corpus managed by SIDBI'},
+  {q:'NFE stands for?',a:'Net Foreign Exchange — must be positive for SEZ units (exports > imports)'},
+ ]
+},
+{id:'ip',label:'IP Protection',icon:'ti-shield-lock',count:'Patent · Trademark · Copyright · Passing Off',
+ summary:[
+  {title:'Patent',items:[
+    'Protects: new inventions — product, process, or improvement that is novel + inventive + industrially applicable',
+    'Duration: 20 years from filing date (non-renewable)',
+    'Governed by Patents Act, 1970 (amended 2005)',
+    'Application: Indian Patent Office (offices in Delhi, Mumbai, Chennai, Kolkata)',
+    'Cannot patent: natural discoveries, abstract theories, business methods, computer programs per se',
+    '<span class="badge badge-imp">IMP</span> Section 3(d): Prevents evergreening of pharmaceutical patents'
+  ]},
+  {title:'Trademark',items:[
+    'Protects: brand identity — name, logo, slogan, shape, sound, color combination that distinguishes goods/services',
+    'Duration: 10 years, renewable indefinitely in 10-yr blocks',
+    'Governed by Trade Marks Act, 1999',
+    'Registration: Trade Marks Registry (under DPIIT)',
+    'TM symbol = applied for; ® symbol = registered',
+    'Must be distinctive — not generic, not descriptive of the product itself'
+  ]},
+  {title:'Copyright',items:[
+    'Protects: original creative works — literary, artistic, musical, dramatic, cinematographic, sound recordings',
+    'Duration: life of author + 60 years (for most works)',
+    'Governed by Copyright Act, 1957',
+    'No registration required — automatic on creation, but registration is useful as evidence',
+    'Protects expression, not ideas (idea-expression dichotomy)',
+    '<span class="badge badge-tip">TIP</span> Software code is protected as literary work under copyright'
+  ]},
+  {title:'Passing Off',items:[
+    'Common law tort (does not require registration)',
+    'Protects goodwill/reputation of unregistered marks from misrepresentation',
+    'Trinity test (Jif Lemon case): Goodwill + Misrepresentation + Damage',
+    'Example: A new brand using name/look so similar it misleads consumers into thinking it is another established brand',
+    '<span class="badge badge-imp">IMP</span> Passing off ≠ Trademark infringement — passing off is for unregistered marks'
+  ]}
+ ],
+ qa:[
+  {q:'What are the 3 requirements for a patent?',a:'1. Novelty — not already known/published anywhere in the world. 2. Inventive step (non-obvious) — not obvious to a person skilled in the art. 3. Industrial applicability — capable of being made or used in an industry.',tag:'Patent'},
+  {q:'What is the idea-expression dichotomy in copyright?',a:'Copyright protects the specific expression (how an idea is written/drawn/composed) but NOT the underlying idea itself. E.g., the idea of a time-travel story is not protected, but the specific novel text is.',tag:'Copyright'},
+  {q:'What is passing off and its three elements?',a:'Passing off is a common law action to protect unregistered marks. Three elements (Trinity Test): 1. Goodwill — claimant has reputation in the mark. 2. Misrepresentation — defendant misled public into believing their goods are the claimant\'s. 3. Damage — actual or likely damage to goodwill.',tag:'Passing Off'},
+  {q:'Difference between TM and ® symbols?',a:'TM (™) indicates a trademark application has been filed or the mark is being claimed, but is NOT yet registered. ® (registered) indicates the trademark is officially registered with the Trade Marks Registry.',tag:'Trademark'},
+  {q:'How long does copyright last in India?',a:'For literary, dramatic, musical, artistic works: lifetime of author + 60 years. For cinematographic films, sound recordings, photographs: 60 years from publication. For works of government: 60 years from publication.',tag:'Duration'},
+  {q:'What is Section 3(d) of the Patents Act?',a:'Prevents "evergreening" — pharmaceutical companies cannot get a new patent for a new form (salt, ester, polymorph) of a known substance unless it shows significantly enhanced efficacy. Protects access to affordable medicines.',tag:'Patent'}
+ ],
+ flash:[
+  {q:'Patent duration in India?',a:'20 years from date of filing — non-renewable'},
+  {q:'Trademark duration?',a:'10 years, renewable every 10 years — indefinitely'},
+  {q:'Copyright for literary works (India)?',a:'Lifetime of author + 60 years'},
+  {q:'Act governing trademarks in India?',a:'Trade Marks Act, 1999'},
+  {q:'Trinity test for passing off?',a:'Goodwill + Misrepresentation + Damage (from Jif Lemon case)'},
+  {q:'Can software be copyrighted in India?',a:'Yes — source code is protected as a literary work under Copyright Act, 1957'},
+ ]
+},
+{id:'ethics',label:'Ethics',icon:'ti-scale',count:'Whistleblowing · CSR · Dilemmas · Corporate Ethics',
+ summary:[
+  {title:'Whistleblowing',items:[
+    'Reporting illegal/unethical activity within an organization to internal or external authorities',
+    'Internal whistleblowing: to management, ethics committee; External: to regulator, media',
+    'Protected Disclosure Act (Whistleblowers Protection Act), 2014 — protects complainants in India',
+    'Ethical duty vs. loyalty conflict: whistleblower faces risk of retaliation, social ostracism',
+    '<span class="badge badge-imp">IMP</span> Satyendra Dubey case (NHAI, 2003) led to Whistleblowers Protection legislation in India',
+    'Principles: public interest > corporate loyalty; truth-telling; accountability'
+  ]},
+  {title:'CSR — Corporate Social Responsibility',items:[
+    'Section 135, Companies Act 2013: mandatory CSR for companies with Net Worth ≥₹500 cr OR Turnover ≥₹1000 cr OR Net Profit ≥₹5 cr',
+    'Must spend 2% of average net profits (last 3 years) on CSR activities',
+    'CSR Committee: ≥3 directors including 1 independent director',
+    'Schedule VII activities: education, health, environment, poverty, gender equality, rural development, etc.',
+    'Unspent CSR: transferred to PM CARES / national fund within 6 months',
+    '<span class="badge badge-tip">TIP</span> CSR spending is not a donation — it must be structured, planned, reported'
+  ]},
+  {title:'Ethical Dilemmas & Corporate Ethics',items:[
+    'Ethical dilemma: situation where two ethical principles conflict (e.g., honesty vs. loyalty)',
+    'Frameworks: Utilitarianism (greatest good for most), Deontology (duty-based), Virtue Ethics',
+    'Corporate ethics: policies, codes of conduct, ethical culture within organizations',
+    'SEBI requires listed companies to have a Whistle Blower Policy and Code of Conduct',
+    'Conflict of interest, bribery, insider trading, environmental harm = common corporate ethics issues',
+    'Triple Bottom Line: People + Planet + Profit (Carroll\'s CSR Pyramid: Economic → Legal → Ethical → Philanthropic)'
+  ]}
+ ],
+ qa:[
+  {q:'What is the threshold for mandatory CSR under Companies Act 2013?',a:'Any ONE of: Net Worth ≥ ₹500 crore, OR Turnover ≥ ₹1000 crore, OR Net Profit ≥ ₹5 crore in any financial year. Must spend 2% of average net profit of preceding 3 years on CSR.',tag:'CSR'},
+  {q:'What is the difference between internal and external whistleblowing?',a:'Internal: reporting to management, ethics hotline, board audit committee — keeps issue within organization. External: reporting to government regulator, law enforcement, media — used when internal channels fail or are compromised.',tag:'Whistleblowing'},
+  {q:'What is Carroll\'s CSR Pyramid?',a:'Bottom to top: 1. Economic responsibilities (be profitable — foundation), 2. Legal responsibilities (obey the law), 3. Ethical responsibilities (be ethical beyond law), 4. Philanthropic responsibilities (be a good corporate citizen). Each level builds on the one below.',tag:'CSR'},
+  {q:'What is an ethical dilemma? Give an example.',a:'A situation where two valid ethical principles are in conflict. Example: An employee discovers their company is dumping waste illegally — loyalty to employer conflicts with duty to public safety. Or: a doctor must decide between patient confidentiality and public health risk.',tag:'Dilemma'},
+  {q:'What protections does the Whistleblowers Protection Act 2014 provide?',a:'Protects identity of complainant, prohibits victimization/retaliation, provides mechanism to make public interest disclosures to the Competent Authority. However, the Act has been criticized for weak enforcement and not covering private sector.',tag:'Whistleblowing'}
+ ],
+ flash:[
+  {q:'Companies Act CSR spend requirement?',a:'2% of average net profits of preceding 3 financial years'},
+  {q:'What does Schedule VII of Companies Act cover?',a:'Permitted CSR activities: education, health, environment, poverty alleviation, gender equality, rural development, heritage, sports, PM Relief Fund, etc.'},
+  {q:'Triple Bottom Line?',a:'People + Planet + Profit (also called 3Ps or TBL)'},
+  {q:'Whistleblowers Protection Act passed in?',a:'2014 — India\'s dedicated law protecting public sector whistleblowers'},
+  {q:'Utilitarianism in one line?',a:'Choose action that produces greatest good for greatest number of people'},
+ ]
+},
+{id:'cyber',label:'Cybersecurity & IT Act',icon:'ti-lock',count:'Sec 66 · Forensics · Cyber Laws · Cybercrime',
+ summary:[
+  {title:'IT Act 2000 — Key Sections',items:[
+    'Section 43: Unauthorized access/damage to computer — civil liability, compensation',
+    'Section 66: Hacking / computer-related offences — imprisonment up to 3 years OR fine ₹5 lakh or both',
+    'Section 66A (struck down 2015): Offensive online messages — declared unconstitutional (Shreya Singhal case)',
+    'Section 66B: Dishonestly receiving stolen computer resource — 3 yrs + ₹1 lakh fine',
+    'Section 66C: Identity theft — 3 yrs + ₹1 lakh fine',
+    'Section 66D: Cheating by personation using computer — 3 yrs + ₹1 lakh fine',
+    'Section 66E: Violation of privacy (publishing private images) — 3 yrs + ₹2 lakh fine',
+    'Section 66F: Cyber terrorism — imprisonment up to life',
+    'Section 67: Publishing obscene material online — 3 yrs + ₹5 lakh (first offence)'
+  ]},
+  {title:'Cybercrime — What it covers',items:[
+    'Against persons: cyberstalking, cyberbullying, identity theft, online harassment, morphing',
+    'Against property: hacking, data theft, intellectual property theft, phishing, ransomware',
+    'Against government: cyber terrorism, unauthorized access to government systems',
+    'Financial crimes: online fraud, credit card fraud, SIM swapping, vishing, smishing',
+    '<span class="badge badge-imp">IMP</span> Cybercrime Cells in India handle complaints; CERT-In (Indian Computer Emergency Response Team) coordinates response'
+  ]},
+  {title:'Cyber Forensics',items:[
+    'Collection, preservation, analysis, and presentation of digital evidence in legally admissible form',
+    'Principles: Locard\'s Exchange Principle applied digitally — every intrusion leaves traces',
+    'Chain of custody: must document every person who handles evidence to maintain admissibility',
+    'Tools: EnCase, FTK (Forensic Toolkit), Autopsy, Wireshark (network forensics)',
+    'Types: disk forensics, network forensics, mobile forensics, memory forensics, email forensics',
+    'Section 65B of Indian Evidence Act: electronic records must comply for admissibility',
+    '<span class="badge badge-tip">TIP</span> First action at crime scene: isolate and image the device — never work on the original'
+  ]},
+  {title:'CERT-In & Key Bodies',items:[
+    'CERT-In: Indian Computer Emergency Response Team — under MeitY; handles incidents, advisories, coordination',
+    'NCIIPC: National Critical Information Infrastructure Protection Centre — protects critical infrastructure (power, banking, telecom)',
+    'NIC: National Informatics Centre — e-governance IT infrastructure',
+    'Cyber Appellate Tribunal: hears appeals against orders of adjudicating officers under IT Act'
+  ]}
+ ],
+ qa:[
+  {q:'What does Section 66 of IT Act 2000 cover?',a:'Section 66 covers computer-related offences (hacking). It applies when a person dishonestly or fraudulently does any act under Section 43 (unauthorized access, damage, disruption of computer). Penalty: up to 3 years imprisonment OR fine up to ₹5 lakh, or both.',tag:'IT Act'},
+  {q:'What is the difference between Section 43 and Section 66?',a:'Section 43: Civil liability — deals with unauthorized access/damage, leading to compensation payable to the affected party. Section 66: Criminal liability — same acts done dishonestly/fraudulently attract criminal prosecution, imprisonment, and fine.',tag:'IT Act'},
+  {q:'What is cyber forensics and its key principle?',a:'Cyber forensics is the process of identifying, collecting, preserving, analyzing, and presenting digital evidence in a legally admissible manner. Key principle: maintain chain of custody. Evidence must not be altered — always work on a forensic image/copy, never the original.',tag:'Forensics'},
+  {q:'What is Section 66F and why is it significant?',a:'Section 66F covers cyber terrorism — accessing computer resources with intent to threaten national security, cause death, damage critical infrastructure. Penalty: life imprisonment. It is the most severe section of IT Act.',tag:'IT Act'},
+  {q:'What was the Shreya Singhal case?',a:'Supreme Court judgment (2015) that struck down Section 66A of the IT Act as unconstitutional, holding it violated Article 19(1)(a) (freedom of speech). Section 66A was used to arrest people for "offensive" online posts, with no clear definition of what was offensive.',tag:'Case Law'},
+  {q:'What is Section 65B of Indian Evidence Act?',a:'It requires a certificate from a responsible official authenticating electronic records before they can be admitted as evidence in court. Without compliance, electronic records (emails, digital files) cannot be used as primary evidence.',tag:'Forensics'},
+  {q:'What is CERT-In and what does it do?',a:'Indian Computer Emergency Response Team — established under IT Act 2000 (Sec 70B). Functions: Collect and analyze cybersecurity incidents, issue alerts/advisories, coordinate incident response, provide guidelines for security practices, act as national nodal agency for cyber incidents.',tag:'Bodies'}
+ ],
+ flash:[
+  {q:'Section 66 IT Act — penalty?',a:'Imprisonment up to 3 years OR fine up to ₹5 lakh or both'},
+  {q:'Section 66F — what and penalty?',a:'Cyber terrorism — life imprisonment'},
+  {q:'What is chain of custody in forensics?',a:'Documentation trail showing who handled evidence, when, and how — ensures legal admissibility'},
+  {q:'CERT-In full form?',a:'Indian Computer Emergency Response Team — under MeitY'},
+  {q:'Section 66A status?',a:'Struck down in 2015 (Shreya Singhal v. Union of India) — unconstitutional'},
+  {q:'First step in digital forensics at crime scene?',a:'Isolate the device and create a forensic image — never work on the original evidence'},
+ ]
+},
+{id:'biz',label:'Business Planning',icon:'ti-chart-line',count:'Break-even · Financial Plan · Operational Plan',
+ summary:[
+  {title:'Business Plan — Components',items:[
+    '1. Executive Summary: overview of whole plan (written last, presented first)',
+    '2. Company Description: mission, vision, legal structure, history',
+    '3. Market Analysis: industry overview, target market, competitor analysis (SWOT, Porter\'s 5 Forces)',
+    '4. Organization & Management: org chart, key team, ownership structure',
+    '5. Product/Service Description: USP, product lifecycle, R&D',
+    '6. Marketing & Sales Plan: 4Ps/7Ps, pricing strategy, channels, sales forecast',
+    '7. Operational Plan: day-to-day operations, location, equipment, supply chain, processes',
+    '8. Financial Plan: projections, break-even, funding requirements, cash flow',
+    '9. Appendices: supporting documents, references'
+  ]},
+  {title:'Break-Even Analysis',items:[
+    'Break-Even Point (BEP): level of sales where total revenue = total costs (no profit, no loss)',
+    'Formula (units): BEP = Fixed Costs ÷ (Selling Price per unit − Variable Cost per unit)',
+    'Formula (₹ sales): BEP = Fixed Costs ÷ Contribution Margin Ratio',
+    'Contribution Margin = Selling Price − Variable Cost per unit',
+    'Margin of Safety = Actual Sales − Break-Even Sales (how far you are from BEP)',
+    '<span class="badge badge-imp">IMP</span> BEP assumes price and cost are constant — a simplification'
+  ]},
+  {title:'Financial Plan',items:[
+    'Projected Income Statement (P&L): Revenue − COGS − Operating Expenses = Net Profit',
+    'Cash Flow Forecast: timing of cash inflows and outflows — cash ≠ profit',
+    'Balance Sheet Projection: Assets = Liabilities + Equity at future dates',
+    'Funding Requirements: how much capital needed, sources (equity, debt, grants)',
+    'Financial Ratios: ROI, ROE, Current Ratio, Debt-Equity Ratio',
+    '<span class="badge badge-tip">TIP</span> Investors look at EBITDA, burn rate, runway, and CAC/LTV for startups'
+  ]},
+  {title:'Operational Plan',items:[
+    'Describes HOW the business will run day-to-day',
+    'Covers: location, facilities, equipment, production process, quality control',
+    'Supply chain: suppliers, inventory management, logistics',
+    'HR plan: staffing requirements, roles, recruitment plan',
+    'Technology: IT systems, software, automation',
+    'KPIs: metrics to track operational performance (output per day, defect rate, turnaround time)'
+  ]}
+ ],
+ qa:[
+  {q:'Formula for Break-Even Point in units?',a:'BEP (units) = Fixed Costs ÷ Contribution Margin per unit. Where Contribution Margin = Selling Price per unit − Variable Cost per unit. Example: Fixed cost ₹1,00,000; Selling price ₹500; Variable cost ₹300. BEP = 1,00,000 ÷ (500−300) = 1,00,000 ÷ 200 = 500 units.',tag:'Break-Even'},
+  {q:'Difference between operational plan and business plan?',a:'Business plan is the comprehensive strategic document covering all aspects (market, finance, operations, HR). Operational plan is a component of the business plan — it focuses specifically on day-to-day processes, resources, and how the business actually functions.',tag:'Planning'},
+  {q:'What is the difference between cash flow and profit?',a:'Profit = Revenue − Expenses (accrual basis — includes credit sales/purchases). Cash Flow = actual cash received − actual cash paid (timing matters). A business can be profitable but cash-flow negative (if customers pay late). Cash flow keeps the business alive.',tag:'Finance'},
+  {q:'What is Margin of Safety?',a:'Margin of Safety = Actual Sales − Break-Even Sales. It shows how much sales can fall before the business starts making a loss. Higher MoS = more cushion. Can also be expressed as %: MoS% = (Actual − BEP) ÷ Actual × 100.',tag:'Break-Even'},
+  {q:'What does an investor look at in a startup financial plan?',a:'EBITDA (earnings before interest, tax, depreciation, amortisation), burn rate (monthly cash spend), runway (months before cash runs out), CAC (customer acquisition cost), LTV (lifetime value of customer), LTV:CAC ratio, and growth rate of revenue.',tag:'Finance'}
+ ],
+ flash:[
+  {q:'BEP formula (units)?',a:'Fixed Costs ÷ (Selling Price − Variable Cost per unit)'},
+  {q:'Contribution Margin formula?',a:'Selling Price per unit − Variable Cost per unit'},
+  {q:'What is the first section written but last read in a business plan?',a:'Executive Summary — written last, but placed first'},
+  {q:'Burn rate means?',a:'Rate at which a startup spends its cash reserves (monthly) before generating positive cash flow'},
+  {q:'Working capital formula?',a:'Current Assets − Current Liabilities'},
+ ]
+},
+{id:'it',label:'IT Industry',icon:'ti-cpu',count:'NASSCOM · DSCI · Product vs Service · CISO',
+ summary:[
+  {title:'NASSCOM',items:[
+    'National Association of Software and Service Companies — India\'s IT-BPM industry body (est. 1988)',
+    'Represents 3000+ members including TCS, Infosys, Wipro, startups, MNCs',
+    'Functions: policy advocacy, industry data/reports, talent development, trade promotion',
+    'Publishes annual IT-BPM Industry Report — key source of sector data',
+    'NASSCOM initiatives: Futureskills Prime (reskilling), 10,000 Startups, ER&D programs',
+    'NASSCOM is NOT a government body — it is an industry association'
+  ]},
+  {title:'DSCI — Data Security Council of India',items:[
+    'Set up by NASSCOM in 2008 — industry body for data protection and cybersecurity',
+    'Works on data privacy frameworks, security best practices, cybercrime prevention',
+    'Collaborates with government, regulators, international bodies on data security policy',
+    'Publishes India\'s cyber crime statistics and security survey reports',
+    '<span class="badge badge-tip">TIP</span> DSCI focuses on data security standards and awareness; NASSCOM focuses on broader IT industry'
+  ]},
+  {title:'Product vs Service IT Companies',items:[
+    'Service companies: build software/IT solutions for specific clients on contract (TCS, Infosys, Wipro, HCL)',
+    'Revenue model: time & materials, fixed-price projects, managed services — client-funded',
+    'Product companies: build a product sold/licensed to many customers (Adobe, SAP, Zoho, Freshworks)',
+    'Revenue model: license, SaaS subscription, freemium — scalable without proportional headcount',
+    '<span class="badge badge-imp">IMP</span> Product companies have higher margins and scalability; service companies have lower risk and stable revenue',
+    'India is shifting from services-dominant to more product companies (Zoho, Freshworks, InMobi, etc.)'
+  ]},
+  {title:'CISO — Chief Information Security Officer',items:[
+    'Senior executive responsible for organization\'s information security strategy and operations',
+    'Responsibilities: develop security policies, risk assessment, incident response, compliance (ISO 27001, GDPR)',
+    'Reports to: CTO, CEO, or Board (depending on org structure)',
+    'CISO vs CTO: CTO builds technology; CISO protects it',
+    'Key activities: vulnerability management, security awareness training, BCP/DRP, access control',
+    'In India: RBI, SEBI, IRDAI mandates that regulated entities appoint a CISO',
+    '<span class="badge badge-tip">TIP</span> CISO must balance business enablement with security controls — not just say no'
+  ]}
+ ],
+ qa:[
+  {q:'What is NASSCOM and what are its key functions?',a:'NASSCOM (National Association of Software and Service Companies) is India\'s IT-BPM industry association (est. 1988). Key functions: policy advocacy with government, publishing industry data, talent development programs (FutureSkills Prime), export promotion, and running startup ecosystem (10,000 Startups program).',tag:'NASSCOM'},
+  {q:'What is DSCI and how does it differ from NASSCOM?',a:'DSCI (Data Security Council of India) was set up by NASSCOM in 2008 specifically for data security and privacy. NASSCOM covers the entire IT-BPM industry (trade, talent, policy). DSCI focuses narrowly on cybersecurity standards, data privacy frameworks, and cyber crime awareness.',tag:'DSCI'},
+  {q:'Key differences between IT product and service companies?',a:'Service: work is custom-built for a specific client; revenue is per-project or per-hour; scales with headcount. Product: same software sold to many clients; revenue is subscription/license; scales without proportional headcount increase. Product companies have higher gross margins (60-80%) vs services (20-35%).',tag:'Industry'},
+  {q:'What are the key responsibilities of a CISO?',a:'1. Develop and implement information security strategy and policies. 2. Risk assessment and management. 3. Incident response planning and execution. 4. Compliance with regulations (ISO 27001, GDPR, IT Act, RBI/SEBI guidelines). 5. Security awareness training. 6. Business Continuity and Disaster Recovery planning. 7. Vulnerability and access management.',tag:'CISO'},
+  {q:'Why is India\'s IT industry shifting toward product companies?',a:'Service companies face margin pressure, competition from low-cost geographies, and automation reducing headcount needs. Product companies offer scalability, IP ownership, higher margins, and global reach without proportional cost increase. Examples: Zoho (private, $1B+ revenue), Freshworks (NASDAQ-listed), InMobi, Postman.',tag:'Industry'}
+ ],
+ flash:[
+  {q:'NASSCOM established in?',a:'1988 — National Association of Software and Service Companies'},
+  {q:'DSCI established by whom and when?',a:'By NASSCOM in 2008 — Data Security Council of India'},
+  {q:'CISO full form?',a:'Chief Information Security Officer'},
+  {q:'Gross margin: product vs service IT company?',a:'Product: ~60-80% | Service: ~20-35%'},
+  {q:'FutureSkills Prime is initiative of?',a:'NASSCOM — reskilling platform for IT professionals in emerging technologies'},
+ ]
+}
+];
+
+let activeTopic=null,activeMode='notes',flashIdx=0,flashFlipped=false;
+
+function renderTopics(){
+  const g=document.getElementById('topicGrid');
+  g.innerHTML=topics.map(t=>`
+    <button class="topic-btn${activeTopic===t.id?' active':''}" onclick="selectTopic('${t.id}')">
+      <i class="ti ${t.icon} icon" aria-hidden="true"></i>
+      <div class="label">${t.label}</div>
+      <div class="count">${t.count}</div>
+    </button>`).join('');
+}
+
+function selectTopic(id){
+  activeTopic=id;activeMode='notes';flashIdx=0;flashFlipped=false;
+  renderTopics();renderContent();
+}
+
+function setMode(m){activeMode=m;flashIdx=0;flashFlipped=false;renderContent();}
+
+function renderContent(){
+  const t=topics.find(x=>x.id===activeTopic);
+  if(!t){return;}
+  const area=document.getElementById('contentArea');
+  area.innerHTML=`
+    <div class="section-title">${t.label}</div>
+    <div class="section-sub">${t.count}</div>
+    <div class="mode-tabs">
+      <button class="mode-tab${activeMode==='notes'?' active':''}" onclick="setMode('notes')"><i class="ti ti-notebook" aria-hidden="true"></i> Notes</button>
+      <button class="mode-tab${activeMode==='qa'?' active':''}" onclick="setMode('qa')"><i class="ti ti-help-circle" aria-hidden="true"></i> Q&A (${t.qa.length})</button>
+      <button class="mode-tab${activeMode==='flash'?' active':''}" onclick="setMode('flash')"><i class="ti ti-cards" aria-hidden="true"></i> Flashcards</button>
+    </div>
+    <div id="modeContent"></div>`;
+  
+  const mc=document.getElementById('modeContent');
+  if(activeMode==='notes'){
+    mc.innerHTML=t.summary.map(s=>`
+      <div class="summary-block">
+        <h3>${s.title}</h3>
+        <ul>${s.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+      </div>`).join('')+`<button class="ask-btn" onclick="sendPrompt('Explain ${t.label} in more depth with examples')"><i class="ti ti-messages" aria-hidden="true"></i> Ask Claude for a deeper explanation ↗</button>`;
+  } else if(activeMode==='qa'){
+    mc.innerHTML=t.qa.map((q,i)=>`
+      <div class="qa-item">
+        <div class="qa-q" onclick="toggleQA(${i})">
+          <span><span class="qa-tag">${q.tag}</span>${q.q}</span>
+          <i class="ti ti-chevron-down" id="qa-icon-${i}" style="font-size:16px;flex-shrink:0" aria-hidden="true"></i>
+        </div>
+        <div class="qa-a" id="qa-a-${i}">${q.a}</div>
+      </div>`).join('')+`<button class="ask-btn" onclick="sendPrompt('Quiz me on ${t.label} with 5 exam-style questions')">Quiz me on this topic ↗</button>`;
+  } else {
+    renderFlash(t);
+  }
+}
+
+function toggleQA(i){
+  const a=document.getElementById('qa-a-'+i);
+  const icon=document.getElementById('qa-icon-'+i);
+  const open=a.classList.toggle('open');
+  icon.style.transform=open?'rotate(180deg)':'';
+}
+
+function renderFlash(t){
+  const card=t.flash[flashIdx];
+  document.getElementById('modeContent').innerHTML=`
+    <div class="flash-card" id="flashCard" onclick="flipCard()">
+      <div class="flash-front" id="flashFront">${card.q}</div>
+      <div class="flash-back" id="flashBack">${card.a}</div>
+      <div class="flash-hint" id="flashHint">${flashFlipped?'tap to see question':'tap to reveal answer'}</div>
+    </div>
+    <div class="flash-nav">
+      <button onclick="navFlash(-1)"><i class="ti ti-arrow-left" aria-hidden="true"></i> Prev</button>
+      <span class="flash-counter">${flashIdx+1} / ${t.flash.length}</span>
+      <button onclick="navFlash(1)">Next <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    </div>
+    <button class="ask-btn" style="margin-top:12px" onclick="sendPrompt('Give me 5 more flashcard-style questions on ${t.label}')">Generate more flashcards ↗</button>`;
+  if(flashFlipped){
+    document.getElementById('flashFront').style.display='none';
+    document.getElementById('flashBack').style.display='block';
+  }
+}
+
+function flipCard(){
+  flashFlipped=!flashFlipped;
+  const t=topics.find(x=>x.id===activeTopic);
+  renderFlash(t);
+}
+
+function navFlash(dir){
+  const t=topics.find(x=>x.id===activeTopic);
+  flashIdx=(flashIdx+dir+t.flash.length)%t.flash.length;
+  flashFlipped=false;
+  renderFlash(t);
+}
+
+renderTopics();
+</script>
+</body>
+</html>
